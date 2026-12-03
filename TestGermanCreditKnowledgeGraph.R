@@ -40,6 +40,13 @@ data("german", package = "rchallenge")
 target <- "credit_risk"
 instance <- subset(german[2,], select=-credit_risk) # We choose an instance with good credit so that we know what we explain
 
+# Launch the Shiny interactive "Social XAI" application with the German Credit
+# data, models etc.
+# You can just do "source" and then call this function.
+launch.Shiny.GermanCredit <- function() {
+  ciu.launch.social_xai.shiny(create.CIU_german_credit_for_Shiny())
+}
+
 # Create German Credit, partner models, CIU etc. and return them
 # in a list that works for the Shiny app.
 # Run for instance by "ciu.launch.social_xai.shiny(create.CIU_german_credit_for_Shiny())"
